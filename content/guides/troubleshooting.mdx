@@ -1,0 +1,36 @@
+---
+title: Troubleshooting
+description: The questions people ask most, and what to check first.
+---
+
+## A number on a dashboard looks too low
+
+Check the **Approved only / Includes unreviewed** badge. Approved only is the default and leaves out everything still waiting for review. Then check the date filter and the project selector.
+
+## Field data synced, but I can't find it
+
+Look in **Project → Reviews** first: it's probably waiting for approval. If it isn't there either, the record may have arrived without a project, which keeps it out of every project's queue. Ask your administrator to check for records with no project.
+
+## "Session is not bound to this device"
+
+A phone's session belongs to the phone it signed in on. Sign in again from that phone.
+
+## My import was rejected and nothing was written
+
+Imports are all-or-nothing by design. Use **Download errors**, fix the rows it lists, and validate again. Only `.xlsx` and UTF-8 `.csv` files are accepted.
+
+## I can't delete a reference-data entry
+
+Something uses it. Deactivate it instead. Entries marked **System** can never be deleted.
+
+## A dropdown is missing an option
+
+The option may be deactivated under **Settings → Reference Data → Option Lists**. Phones pick up reference changes on their next sync, not instantly.
+
+## I can't approve a report
+
+Approval waits until the facts are assembled and every flagged figure is resolved or justified. The reason is shown above the buttons.
+
+## Still stuck?
+
+[Write to the help desk](/support#contact). We reply within 2 business days.

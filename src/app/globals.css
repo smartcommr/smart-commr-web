@@ -1,0 +1,145 @@
+@import "tailwindcss";
+@import "fumadocs-ui/css/neutral.css";
+@import "fumadocs-ui/css/preset.css";
+
+/* Brand tokens, carried over from the prototype. */
+@theme {
+  --color-navy: #21295c;
+  --color-navy-800: #2c3570;
+  --color-navy-950: #171b3d;
+  --color-blue: #065a82;
+  --color-teal: #1c7293;
+  --color-gold: #f4a742;
+  --color-canvas: #eef1f4;
+  --color-mist: #eaf3f7;
+  --color-paper: #fbfcfd;
+  --color-ink: #1a1d2b;
+  --color-ink-2: #565d70;
+  --color-line: #dfe3ea;
+  --color-pencil: #2b3a8c;
+  --color-haze: #c3cae6;
+
+  --font-sans: var(--font-public-sans), system-ui, sans-serif;
+  --font-hand: var(--font-caveat), cursive;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Fumadocs (the /guides section) follows the same palette. */
+  --color-fd-background: #f6f8fa;
+  --color-fd-foreground: #1a1d2b;
+  --color-fd-primary: #21295c;
+  --color-fd-primary-foreground: #ffffff;
+  --color-fd-muted-foreground: #565d70;
+  --color-fd-accent: #eaf3f7;
+  --color-fd-accent-foreground: #21295c;
+  --color-fd-ring: #1c7293;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+}
+
+html > body[data-scroll-locked] {
+  margin-right: 0 !important;
+  --removed-body-scroll-bar-size: 0px !important;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+/* Phone frame: the Figma-export screens are 360x740 pages scaled into an iframe. */
+.phone {
+  --s: 0.78;
+  flex-shrink: 0;
+  width: calc(360px * var(--s) + 20px);
+  height: calc(740px * var(--s) + 20px);
+  padding: 10px;
+  border-radius: calc(44px * var(--s) + 10px);
+  background: #1a1d2b;
+  box-shadow: 0 1px 0 1px #3a3f55 inset, 0 30px 60px -20px rgb(33 41 92 / 0.45);
+}
+.phone .screen {
+  position: relative;
+  width: calc(360px * var(--s));
+  height: calc(740px * var(--s));
+  overflow: hidden;
+  border-radius: calc(44px * var(--s));
+  background: var(--color-canvas);
+}
+.phone iframe {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 360px;
+  height: 740px;
+  border: 0;
+  transform: scale(var(--s));
+  transform-origin: 0 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+
+/* Status chips used across the site (same four states as the app). */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.chip::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.chip-pending { background: #fdf0d5; color: #92600c; }
+.chip-synced { background: #dcf0f6; color: #0f5a73; }
+.chip-approved { background: #dcf2e5; color: #226b41; }
+.chip-attention { background: #fbe4e1; color: #a52c22; }
+
+/* Ruled paper for the hero's "before" sheet. */
+.paper-sheet {
+  background: var(--color-paper) repeating-linear-gradient(to bottom, transparent 0 33px, #c9d9e6 33px 34px);
+  background-position: 0 92px;
+}
+.paper-sheet::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 44px;
+  width: 1.5px;
+  background: #f1b3a9;
+}
+
+/* Soft dotted backdrop for light sections. */
+.dot-grid {
+  background-image: radial-gradient(rgb(33 41 92 / 0.09) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Long-form pages (about, privacy, terms). */
+.prose-site h2 { margin-top: 2.5rem; font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; color: var(--color-navy); }
+.prose-site h3 { margin-top: 1.75rem; font-size: 1.2rem; font-weight: 700; color: var(--color-navy); }
+.prose-site p, .prose-site ul, .prose-site ol { margin-top: 1rem; color: var(--color-ink-2); line-height: 1.7; }
+.prose-site ul { list-style: disc; padding-left: 1.4rem; }
+.prose-site ol { list-style: decimal; padding-left: 1.4rem; }
+.prose-site li { margin-top: 0.4rem; }
+.prose-site a:not([class]) { color: var(--color-blue); text-decoration: underline; text-underline-offset: 3px; }
+.prose-site strong { color: var(--color-ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+@keyframes dash { to { stroke-dashoffset: -22; } }

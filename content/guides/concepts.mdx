@@ -1,0 +1,39 @@
+---
+title: Five concepts
+description: Almost every "why can't I…" question is answered by one of these.
+---
+
+## Project, community, records
+
+A **project** is a programme of work, such as "Polio Outreach Kano". A **community** is a mapped settlement inside a project, and almost everything hangs off it: stakeholders, resources, needs, problems, plans, trackers and reports.
+
+Geography (country, state, LGA, ward, settlement) lives in reference data and is shared by every project. A community points at a ward or settlement; it doesn't own it.
+
+## The review gate
+
+This is the single most important rule in the platform:
+
+<Callout type="warn" title="Only approved records count">
+  Dashboards, exports, prefill and reports compute from **approved** records only.
+</Callout>
+
+Field capture arrives in an operational pool and waits there until a reviewer approves or rejects it. Unapproved data is visible to reviewers but left out of every official number. If a number looks too low, the first question is always: **has it been approved?**
+
+## Versions, not edits
+
+Some things are versioned rather than changed, so history stays readable:
+
+| Thing | What happens on a change |
+| --- | --- |
+| Form schemas | A new version is published. Old records keep the version they were captured with. |
+| Scoring weights | A new version is published. Past assessments keep the weights they were scored with. |
+| Report facts | Facts are assembled into numbered versions (v1, v2…). A report approved against v1 keeps saying so. |
+| Terms of Reference | Versioned; the current version is shown on the page. |
+
+## Geographic scope
+
+A user can be limited to certain states, LGAs, wards or projects, and every list they see is filtered to that scope. This is enforced on the server, not just hidden on screen.
+
+## Everything is audited
+
+Every change, review, export and sign-in is written to a log that can't be edited, browsable under **Settings → Audit Log**.
