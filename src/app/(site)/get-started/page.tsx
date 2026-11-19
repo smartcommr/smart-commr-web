@@ -59,7 +59,7 @@ export default function GetStartedPage() {
                         <a className="font-semibold text-blue underline" href={`${site.repo}#quick-start`} target="_blank" rel="noopener">README</a> covers both.
                       </p>
                     </div>
-                    <CodeBlock title="Terminal" code={`$ git clone ${site.repo}.git\n$ cd smart_comm-r\n$ cp envs/.env.example envs/.env\n$ make docker-dev\n# open http://localhost:5173`} />
+                    <CodeBlock title="Terminal" code={`$ git clone ${site.repo}.git\n$ cd smart-commr\n$ cp envs/.env.example envs/.env\n$ make docker-dev\n# open http://localhost:5173`} />
                   </div>
                 ),
               },

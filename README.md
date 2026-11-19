@@ -55,7 +55,7 @@ ffmpeg -ss 6 -i "$SRC" -frames:v 1 -q:v 3 demo-poster.jpg
 
 ## Before launch
 
-- [ ] **Make the app repo public.** `github.com/salimd10/smart_comm-r` returns 404 to visitors, so every GitHub link on the site, and `/releases`, is broken until it is.
+- [x] Make the app repo public: the site links to `github.com/smartcommr/smart-commr` (set in `src/config/site.ts`).
 - [ ] Set the real domain and mailboxes in `src/config/site.ts` (`url`, `email`, `securityEmail`).
 - [ ] Tag a release in the app repo and set `releaseTag` (it says `v1.2.0`; the repo has no tags yet).
 - [ ] Add the Play Store URL to `playStoreUrl` once Google approves the listing (until then the page says "coming soon").
