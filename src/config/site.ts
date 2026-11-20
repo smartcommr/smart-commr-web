@@ -9,11 +9,10 @@ export const site = {
   tagline: "Community mobilization, off paper and on the phone.",
   description:
     "Open-source web and mobile platform for the CoMM-R community mobilization, monitoring and reporting tools. Works offline in the field and runs on your own server.",
-  // TODO: the final domain bought on Namecheap.
-  url: "https://smartcommr.org",
-  // TODO: real mailboxes.
-  email: "hello@smartcommr.org",
-  securityEmail: "security@smartcommr.org",
+  url: "https://smartcommr.com",
+  // TODO: create these mailboxes on smartcommr.com.
+  email: "hello@smartcommr.com",
+  securityEmail: "security@smartcommr.com",
   supportResponse: "2 business days",
   repo,
   repoSlug: "smartcommr/smart-commr",
