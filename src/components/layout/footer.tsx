@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LogoMark } from "@/components/ui/logo";
+import { Logo } from "@/components/ui/logo";
 import { site } from "@/config/site";
 
 const columns = [
@@ -7,6 +7,7 @@ const columns = [
     title: "Product",
     links: [
       { href: "/about", label: "About" },
+      { href: "/framework", label: "The DACR Framework" },
       { href: "/download", label: "Download the app" },
       { href: "/releases", label: "Releases" },
     ],
@@ -43,8 +44,8 @@ export function Footer() {
     <footer className="mt-auto bg-navy-950 text-haze">
       <div className="mx-auto grid w-[min(1160px,100%-32px)] gap-12 py-16 md:grid-cols-[1.3fr_repeat(4,1fr)]">
         <div>
-          <Link href="/" className="flex items-center gap-2.5 text-lg font-bold text-white">
-            <LogoMark /> {site.name}
+          <Link href="/" className="inline-block">
+            <Logo light className="h-12" />
           </Link>
           <p className="mt-4 max-w-[32ch] text-sm leading-relaxed">Open-source tools for the CoMM-R framework. Your server, your data.</p>
           <a href={`mailto:${site.email}`} className="mt-4 inline-block text-sm font-semibold text-gold hover:underline">

@@ -1,5 +1,6 @@
 import { Hero } from "@/components/home/hero";
 import { Compare } from "@/components/home/compare";
+import { Framework } from "@/components/home/framework";
 import { DemoVideo } from "@/components/home/demo-video";
 import { PhaseExplorer } from "@/components/home/phase-explorer";
 import { Journey } from "@/components/home/journey";
@@ -14,6 +15,7 @@ export default function HomePage() {
       <Hero />
       <Compare />
       <DemoVideo />
+      <Framework />
       <PhaseExplorer />
       <Journey />
       <Roles />

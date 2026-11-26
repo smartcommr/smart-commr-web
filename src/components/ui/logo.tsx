@@ -1,11 +1,11 @@
-export function LogoMark({ size = 30 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
-      <rect width="32" height="32" rx="8" fill="#21295C" />
-      <path d="M9 21.5c1.8 1.6 4 2.5 6.6 2.5 4.6 0 8-3.4 8-8s-3.4-8-8-8c-2.5 0-4.7 1-6.4 2.6" fill="none" stroke="#F4A742" strokeWidth="3" strokeLinecap="round" />
-      <circle cx="15.6" cy="16" r="2.6" fill="#fff" />
-    </svg>
-  );
+import Image from "next/image";
+import logo from "@/assets/brand/logo.png";
+import logoWhite from "@/assets/brand/logo-white.png";
+import { cn } from "@/lib/cn";
+
+// The app's wordmark (from the mobile repo's tool/brand/source). `light` is the white version for dark backgrounds.
+export function Logo({ light = false, className, priority = false }: { light?: boolean; className?: string; priority?: boolean }) {
+  return <Image src={light ? logoWhite : logo} alt="SMART CoMM-R" priority={priority} className={cn("h-10 w-auto", className)} />;
 }
 
 export function GithubIcon({ className }: { className?: string }) {

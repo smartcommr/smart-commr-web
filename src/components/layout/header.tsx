@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { Menu, X } from "lucide-react";
-import { GithubIcon, LogoMark } from "@/components/ui/logo";
+import { GithubIcon, Logo } from "@/components/ui/logo";
 import { buttonClass } from "@/components/ui/button";
 import { nav, site } from "@/config/site";
 import { cn } from "@/lib/cn";
@@ -30,18 +30,17 @@ export function Header() {
         Skip to content
       </a>
       <div className="mx-auto flex h-16 w-[min(1160px,100%-32px)] items-center gap-6">
-        <Link href="/" className="flex items-center gap-2.5 whitespace-nowrap text-lg font-bold text-navy">
-          <LogoMark />
-          {site.name}
+        <Link href="/" className="shrink-0">
+          <Logo priority />
         </Link>
-        <nav aria-label="Main" className="ml-auto hidden lg:block">
+        <nav aria-label="Main" className="ml-auto hidden xl:block">
           <ul className="flex items-center gap-1">
             {nav.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
                   aria-current={isActive(item.href) ? "page" : undefined}
-                  className={cn("rounded-lg px-3 py-2 text-[15px] font-medium transition-colors", isActive(item.href) ? "bg-navy/5 text-navy" : "text-ink-2 hover:text-navy")}
+                  className={cn("whitespace-nowrap rounded-lg px-3 py-2 text-[15px] font-medium transition-colors", isActive(item.href) ? "bg-navy/5 text-navy" : "text-ink-2 hover:text-navy")}
                 >
                   {item.label}
                 </Link>
@@ -49,22 +48,22 @@ export function Header() {
             ))}
           </ul>
         </nav>
-        <div className="ml-auto hidden sm:block lg:ml-0">
+        <div className="ml-auto hidden sm:block xl:ml-0">
           <a href={site.repo} target="_blank" rel="noopener" className={buttonClass("ghost", "sm")}>
             <GithubIcon className="size-4" aria-hidden="true" />
             GitHub
           </a>
         </div>
         <Dialog.Root open={open} onOpenChange={setOpen}>
-          <Dialog.Trigger className="ml-auto grid size-10 place-items-center rounded-lg text-navy hover:bg-navy/5 sm:ml-0 lg:hidden" aria-label="Open menu">
+          <Dialog.Trigger className="ml-auto grid size-10 place-items-center rounded-lg text-navy hover:bg-navy/5 sm:ml-0 xl:hidden" aria-label="Open menu">
             <Menu className="size-6" />
           </Dialog.Trigger>
           <Dialog.Portal>
             <Dialog.Overlay className="fixed inset-0 z-50 bg-navy-950/40 backdrop-blur-sm" />
             <Dialog.Content className="fixed inset-y-0 right-0 z-50 flex w-[min(340px,88vw)] flex-col gap-2 bg-white p-6 shadow-2xl">
               <div className="mb-4 flex items-center justify-between">
-                <Dialog.Title className="flex items-center gap-2 font-bold text-navy">
-                  <LogoMark size={26} /> {site.name}
+                <Dialog.Title>
+                  <Logo className="h-9" />
                 </Dialog.Title>
                 <Dialog.Close className="grid size-10 place-items-center rounded-lg hover:bg-navy/5" aria-label="Close menu">
                   <X className="size-6" />

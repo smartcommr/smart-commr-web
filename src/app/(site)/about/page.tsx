@@ -44,6 +44,7 @@ export default function AboutPage() {
             <p className="mt-4 text-lg text-ink-2">
               Civil-society field workers, supervisors and programme managers use the CoMM-R tools across a programme&apos;s life. On paper and in spreadsheets, that meant re-typing sheets, ranking needs by argument, and reports that couldn&apos;t show where their numbers came from.
             </p>
+            <Link href="/framework" className="mt-5 inline-flex font-semibold text-blue hover:underline">Read the DACR Framework →</Link>
           </Reveal>
           <ol className="relative grid gap-4">
             {phases.map((p, i) => (
