@@ -56,7 +56,7 @@ ffmpeg -ss 6 -i "$SRC" -frames:v 1 -q:v 3 demo-poster.jpg
 ## Before launch
 
 - [x] Make the app repo public: the site links to `github.com/smartcommr/smart-commr` (set in `src/config/site.ts`).
-- [ ] Set the real domain and mailboxes in `src/config/site.ts` (`url`, `email`, `securityEmail`).
+- [x] Set the real domain and mailboxes in `src/config/site.ts` (`url`, `email`, `securityEmail`): smartcommr.com, support@smartcommr.com.
 - [ ] Tag a release in the app repo and set `releaseTag` (it says `v1.2.0`; the repo has no tags yet).
 - [ ] Add the Play Store URL to `playStoreUrl` once Google approves the listing (until then the page says "coming soon").
 - [ ] Add `CONTRIBUTING.md` and `CODE_OF_CONDUCT.md` to the app repo and enable GitHub Discussions; the Contribute page links to them.
