@@ -30,8 +30,8 @@ export const site = {
   // TODO: replace with the Play Store listing once Google approves it. Null shows "coming soon".
   playStoreUrl: null as string | null,
   androidMin: "Android 8.0 (Oreo) or newer",
-  appVersion: "1.3.9",
-  mobileRelease: `${mobileReleases}/tag/v1.3.9`,
+  appVersion: "1.3.10",
+  mobileRelease: `${mobileReleases}/tag/v1.3.10`,
   // APKs attached to the mobile repo's GitHub release, built with
   // `flutter build apk --release --split-per-abi --target-platform android-arm,android-arm64`.
   // TODO: signed with the build machine's debug key; switch to a release key before the Play Store listing.
@@ -39,16 +39,16 @@ export const site = {
     {
       abi: "arm64",
       label: "Most phones (64-bit)",
-      href: `${mobileReleases}/download/v1.3.9/smart-commr-1.3.9-arm64.apk`,
+      href: `${mobileReleases}/download/v1.3.10/smart-commr-1.3.10-arm64.apk`,
       size: "30 MB",
-      sha256: "222418ed516a5600c7afb36a7f8ef7e2977e6bd3a0965c2a626a3ffb744a6a20",
+      sha256: "7d20dd25f07aaf05e24e8e58a44fc2acbda9542afeba9d7b1d97f4dbf67b808f",
     },
     {
       abi: "arm32",
       label: "Older phones (32-bit)",
-      href: `${mobileReleases}/download/v1.3.9/smart-commr-1.3.9-arm32.apk`,
+      href: `${mobileReleases}/download/v1.3.10/smart-commr-1.3.10-arm32.apk`,
       size: "26 MB",
-      sha256: "808514d0017884373737acd70a7d91832133c7565e2116e732d39ce06f45da04",
+      sha256: "3742c7e8fb022dad627befabaf2ab98dc68c9cd1fcb5d44ba96463318bd690ce",
     },
   ],
 } as const;
